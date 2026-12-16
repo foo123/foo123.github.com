@@ -70,6 +70,27 @@ function init()
         sandbox.Simplify = Abacus.Simplify;
         sandbox.Roots = Abacus.Roots;
         sandbox.Zeros = Abacus.Zeros;
+        sandbox.DisplayLimit = function(e, x, x0) {
+            x0 = x0 || 0;
+            const lim = e.lim(x, x0);
+            x0 = String(x0).toLowerCase().split('inf').join('\\infty').split('oo').join('\\infty');
+            if ("0-" === x0) x0 = '0^{-}';
+            else if ("0+" === x0) x0 = '0^{+}';
+            return {
+                toTex: function() {
+                    return '\\lim_{'+toTex(x)+' \\to '+x0+'}{'+toTex(e)+'} = '+toTex(lim);
+                }
+            };
+        };
+        sandbox.DisplayDerivative = function(e, x, n) {
+            if (null == n) n = 1;
+            const d = e.d(x, n).expand();
+            return {
+                toTex: function() {
+                    return '\\frac{\\partial'+(1 < n ? '^'+String(n) : '')+'\\left('+toTex(e)+'\\right)}{'+("string" === typeof x ? '\\partial '+x : '\\partial\\left('+toTex(x)+'\\right)')+(1 < n ? '^'+String(n) : '')+'} = '+toTex(d);
+                }
+            };
+        };
         // combinatorics
         sandbox.Tensor = Abacus.Tensor;
         sandbox.Permutation = Abacus.Permutation;
