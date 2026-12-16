@@ -78,7 +78,7 @@ function init()
             else if ("0+" === x0) x0 = '0^{+}';
             return {
                 toTex: function() {
-                    return '\\lim_{'+toTex(x)+' \\to '+x0+'}{'+toTex(e)+'} = '+toTex(lim);
+                    return '\\lim_{'+String(x)+' \\to '+x0+'}{'+e.toTex()+'} = '+(lim.toTex ? lim.toTex() : String(lim));
                 }
             };
         };
@@ -87,7 +87,7 @@ function init()
             const d = e.d(x, n).expand();
             return {
                 toTex: function() {
-                    return '\\frac{\\partial'+(1 < n ? '^'+String(n) : '')+'\\left('+toTex(e)+'\\right)}{'+("string" === typeof x ? '\\partial '+x : '\\partial\\left('+toTex(x)+'\\right)')+(1 < n ? '^'+String(n) : '')+'} = '+toTex(d);
+                    return '\\frac{\\partial'+(1 < n ? '^'+String(n) : '')+'\\left('+e.toTex()+'\\right)}{'+("string" === typeof x ? '\\partial '+x : '\\partial\\left('+x.toTex()+'\\right)')+(1 < n ? '^'+String(n) : '')+'} = '+d.toTex();
                 }
             };
         };
