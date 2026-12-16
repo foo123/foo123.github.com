@@ -78,7 +78,7 @@ function init()
             else if ("0+" === x0) x0 = '0^{+}';
             return {
                 toTex: function() {
-                    return '\\lim_{'+String(x)+' \\to '+x0+'}{'+e.toTex()+'} = '+(lim.toTex ? lim.toTex() : String(lim));
+                    return '\\lim_{'+String(x)+' \\to '+x0+'}{'+e.toTex()+'} = '+(lim.toTex ? lim.toTex() : ('\\text{'+String(lim)+'}'));
                 }
             };
         };
